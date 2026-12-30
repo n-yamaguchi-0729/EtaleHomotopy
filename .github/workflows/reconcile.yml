@@ -1,0 +1,35 @@
+name: Reconcile verified build
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  reconcile:
+    name: Verify original evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      V: .github/scripts/publication/verification
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check single and multiple receipt layouts and failure controls
+        run: |
+          python3 "$V/test_release.py"
+          python3 "$V/test_single_receipt.py"
+      - name: Match the original main build, proof jobs, pinned archives and source plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 "$V/recover_receipt.py"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: verified-e24939fe20dad77df402fe18e34b812a2a2690b7
+          path: tmp/recovered/completed.json
+          retention-days: 60
+          if-no-files-found: error

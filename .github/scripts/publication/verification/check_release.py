@@ -77,10 +77,20 @@ def verify_receipt(path, shard, expected):
 
 def reconcile(directory, receipts):
     plan_info = generate_manifest.load_json(directory / "plan.json")
-    found = {p.parent.name for p in receipts.glob("*/final.json")}
-    require(found == set(plan_info["groups"]), "Unexpected or missing receipts: " +
-            repr(sorted(found.symmetric_difference(plan_info["groups"]))))
-    counts = {label: verify_receipt(receipts / label, label, plan_info) for label in sorted(found)}
+    expected = set(plan_info["groups"])
+    # A single download can be unpacked at the destination itself. Never
+    # infer a shard name from untrusted contents or merge two layouts.
+    flat = receipts / "final.json"
+    if flat.is_file():
+        require(expected == {"check-01"} and not any(p.is_dir() for p in receipts.iterdir()),
+                "Flat receipts require exactly one planned check and no subdirectories")
+        paths = {"check-01": receipts}
+    else:
+        paths = {label: receipts / label for label in expected}
+    actual = set(receipts.rglob("final.json"))
+    require(actual == {path / "final.json" for path in paths.values()},
+            "Unexpected or missing receipts")
+    counts = {label: verify_receipt(paths[label], label, plan_info) for label in sorted(paths)}
     require(counts, "No full verification evidence")
     write(directory / "completed.json", {**plan_info, "safeRootCountsWithOverlap": counts})
     print("Full verification receipts matched for", len(counts), "groups at", plan_info["commit"])
