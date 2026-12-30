@@ -1,0 +1,17 @@
+name: Lean
+on:
+  push:
+    branches: [main, 'verify/lean-4.37']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    uses: ./.github/workflows/proof-check.yml

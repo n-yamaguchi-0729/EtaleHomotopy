@@ -1,0 +1,10 @@
+COPYRIGHT AND THIRD-PARTY NOTICES
+
+Nyll source and documentation © 2026 Naganori Yamaguchi, except as credited.
+Apache License, Version 2.0. See LICENSE.
+
+This distribution is part of NYLL. It uses Lean, Mathlib and Stacks as
+external dependencies. Their licenses and attribution apply separately.
+https://github.com/leanprover/lean4
+https://github.com/leanprover-community/mathlib4
+https://github.com/n-yamaguchi-0729/Stacks
