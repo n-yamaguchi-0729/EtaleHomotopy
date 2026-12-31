@@ -1,6 +1,6 @@
 # Étale homotopy
 
-[![Lean verification](https://github.com/n-yamaguchi-0729/EtaleHomotopy/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/n-yamaguchi-0729/EtaleHomotopy/actions/workflows/lean.yml)
+[![Verification of the original proof records](https://github.com/n-yamaguchi-0729/EtaleHomotopy/actions/workflows/reconcile.yml/badge.svg?branch=main)](https://github.com/n-yamaguchi-0729/EtaleHomotopy/actions/runs/52735132741)
 [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0-235E77)](lean-toolchain)
 [![Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-4B6A54)](LICENSE)
 
@@ -85,9 +85,14 @@ entry point and its imports with warnings treated as failures. This edition
 contains **1,173 Lean source files** and depends on **1,601 Stacks modules**
 through direct and transitive imports. These are source counts.
 
-For verification, check the Lean build, the declaration audit, NanoDa and
-Lean kernel replay in the [workflow](https://github.com/n-yamaguchi-0729/EtaleHomotopy/actions/workflows/lean.yml).
-Inspect the run for the exact commit and the outcome of each stage.
+The [original run](https://github.com/n-yamaguchi-0729/EtaleHomotopy/actions/runs/52711017147)
+passed the build, declaration and axiom checks, NanoDa and Lean kernel replay
+for [`e24939fe20`](https://github.com/n-yamaguchi-0729/EtaleHomotopy/tree/e24939fe20dad77df402fe18e34b812a2a2690b7).
+The final coverage check failed to match the single verification record.
+The [corrected coverage check](https://github.com/n-yamaguchi-0729/EtaleHomotopy/actions/runs/52735132741)
+confirmed that the original record covers the full set of declarations.
+See [all workflow runs](https://github.com/n-yamaguchi-0729/EtaleHomotopy/actions) for subsequent changes.
+
 The Lean declarations specify the statements and assumptions.
 Their mathematical interpretation requires separate review.
 
