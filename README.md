@@ -1,6 +1,6 @@
 # Étale homotopy
 
-[![Verification of the original proof records](https://github.com/n-yamaguchi-0729/EtaleHomotopy/actions/workflows/reconcile.yml/badge.svg?branch=main)](https://github.com/n-yamaguchi-0729/EtaleHomotopy/actions/runs/52735132741)
+[![Lean build](https://github.com/n-yamaguchi-0729/EtaleHomotopy/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/n-yamaguchi-0729/EtaleHomotopy/actions/workflows/lean.yml)
 [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0-235E77)](lean-toolchain)
 [![Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-4B6A54)](LICENSE)
 
@@ -71,7 +71,7 @@ you need from these examples.
 import Nyll.EtaleHomotopy.All
 ```
 
-## Build and verification
+## Build
 
 Run these commands from the root of a checkout with the committed manifest.
 
@@ -84,6 +84,12 @@ The first command fetches Mathlib’s cache. The second builds the `Nyll`
 entry point and its imports with warnings treated as failures. This edition
 contains **1,173 Lean source files** and depends on **1,601 Stacks modules**
 through direct and transitive imports. These are source counts.
+
+The [build badge](https://github.com/n-yamaguchi-0729/EtaleHomotopy/actions/workflows/lean.yml) tracks the Lean build. CI reuses a successful
+build when the Lean source tree, toolchain and dependency files are unchanged.
+It reports compilation status only.
+
+### Historical proof checks
 
 The [original run](https://github.com/n-yamaguchi-0729/EtaleHomotopy/actions/runs/52711017147)
 passed the build, declaration and axiom checks, NanoDa and Lean kernel replay
